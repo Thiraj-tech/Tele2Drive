@@ -63,6 +63,8 @@ your PC", click **More info › Run anyway** (the program has no paid code-signi
   temporary copy and no disk cache. It can be slower, but it uses no local space. If you prefer
   the fast copy (and direct editing of files), turn on **Options › Cache on disk** and pick the
   cache size and folder, including on another disk.
+- **Auto-upload folder:** pick a folder on your PC and every finished file that lands there goes to
+  the drive by itself. Point the "completed downloads" folder of your torrent program at it.
 - **Optional encryption:** enable it in Options and every file is encrypted on your PC (AES-256)
   before it goes to Telegram. Only a scrambled file with a random name remains there — nobody can
   open it, not even Telegram itself. It only opens through Tele2Drive, with your account and your
@@ -229,6 +231,7 @@ Build notes, the differences against upstream and the known limitations are in
 | `src/mount.js` | mounting with rclone + WinFsp (or `net use`) |
 | `src/sync.js`, `src/pastas.js` | conversation sync and folders = private channels |
 | `src/previas.js`, `src/miniaturas.js` | load cache and icon/thumbnail pre-loader |
+| `src/pasta-auto.js` | auto-upload folder |
 | `src/cifra.js` | optional file encryption (password key vault, AES-256) |
 | `src/chave-api.js` | reads/writes the embedded Telegram app key |
 | `test/` | automated tests (`npm test`) |

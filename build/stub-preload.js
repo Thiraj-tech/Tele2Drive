@@ -6,7 +6,7 @@ const canais = [
   'estado', 'enviarCodigo', 'entrar', 'senha', 'qrIniciar', 'qrCancelar', 'pararReconexao',
   'limparPrevias', 'cancelarTransferencia', 'montar', 'desmontar', 'instalarWinfsp', 'abrirUnidade', 'letras', 'backup',
   'conversas', 'salvarSync', 'sincronizar', 'buscarMudancas', 'reativarPasta', 'esquecerPasta', 'restaurarLixeira', 'apagarDaLixeira', 'esvaziarLixeira',
-  'sair', 'abrirDados', 'criarAtalho', 'opcoes', 'salvarOpcoes', 'escolherPastaCache', 'validarChaveApi',
+  'sair', 'abrirDados', 'criarAtalho', 'autoEscolher', 'autoLigar', 'autoDesligar', 'autoIgnorados', 'opcoes', 'salvarOpcoes', 'escolherPastaCache', 'validarChaveApi',
   'salvarChaveApi', 'limparChaveApi', 'cifraLigar', 'cifraDesligar', 'cifraDesbloquear', 'cifraTrocar',
   'verificarAtualizacao', 'ignorarAtualizacao', 'abrirAtualizacao',
 ];

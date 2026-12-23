@@ -215,6 +215,7 @@ app.whenReady().then(async () => {
   });
   // depois de qualquer login (QR, telefone ou reconexão) monta a unidade sozinho
   engine.onLoggedIn = () => { if (config.autoMount !== false) doMount().then(() => engine.refreshLetters()).catch(() => {}); };
+  engine.auto.sugestao = path.join(app.getPath('downloads'), 'Upload to drive');
   engine.onTravada = () => { if (tray) tray.displayBalloon({ title: 'Tele2Drive', content: 'Telegram stopped answering, so the drive was disconnected to keep Windows from freezing. Your files are safe. Open Tele2Drive to mount it again.', iconType: 'warning' }); };
   createWindow();
   tray = new Tray(nativeImage.createFromPath(iconPath));
@@ -283,6 +284,13 @@ ipcMain.handle('apagarDaLixeira', wrap((id) => engine.apagarDaLixeira(id)));
 ipcMain.handle('esvaziarLixeira', wrap(() => engine.esvaziarLixeira()));
 ipcMain.handle('esquecerPasta', wrap((k) => engine.esquecerPasta(k)));
 ipcMain.handle('sair', wrap(async () => { await engine.logout(); }));
+ipcMain.handle('autoEscolher', wrap(async () => {
+  const r = await dialog.showOpenDialog(win, { title: 'Folder to upload from', properties: ['openDirectory', 'createDirectory'], defaultPath: (config.pastaAuto && config.pastaAuto.origem) || app.getPath('downloads') });
+  return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
+}));
+ipcMain.handle('autoLigar', wrap((o) => engine.auto.ligar(o || {})));
+ipcMain.handle('autoDesligar', wrap(() => engine.auto.desligar()));
+ipcMain.handle('autoIgnorados', wrap(() => engine.auto.enviarIgnorados()));
 ipcMain.handle('criarAtalho', wrap(() => criarAtalho({ app, shell }, __dirname)));
 ipcMain.handle('abrirDados', wrap(() => shell.openPath(dataDir)));
 ipcMain.handle('validarChaveApi', wrap((id, hash) => validarChave(id, hash)));

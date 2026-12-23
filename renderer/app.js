@@ -77,7 +77,7 @@ function render(s) {
   } else {
     qrPedido = false;
     mostrar({ unidade: 'telaUnidade', sync: 'telaSync', opcoes: 'telaOpcoes', registro: 'telaRegistro' }[telaAtual]);
-    renderSync(s.sync); desenharLixeira(s.lixeira || []);
+    renderSync(s.sync); desenharLixeira(s.lixeira || []); desenharAuto(s.auto);
   }
 
   // drive panel
@@ -347,6 +347,39 @@ function renderSync(sy) {
   $('syncProxima').textContent = !sy.auto ? 'Automatic sync is off.' : !sy.marcadas ? 'Select at least one chat for automatic sync to work.' : sy.proxima ? `Next sync: ${quando(Math.max(sy.proxima, Date.now()))}` : '';
   desenharPastas(sy.pastas || []);
 }
+let autoAssin = '', autoOrigem = '';
+function desenharAuto(a) {
+  if (!a) return;
+  const assin = JSON.stringify([a.ativa, a.origem, a.destino, a.apagar, a.sugestao]);
+  if (assin !== autoAssin) { // only when the saved settings change: never while typing
+    autoAssin = assin;
+    autoOrigem = a.origem || a.sugestao;
+    $('autoOrigem').textContent = autoOrigem;
+    $('autoDestino').value = a.destino;
+    $('autoApagar').checked = a.apagar;
+    $('btAutoLigar').textContent = a.ativa ? 'Save changes' : 'Turn on';
+    $('btAutoDesligar').classList.toggle('oculto', !a.ativa);
+  }
+  $('btAutoIgnorados').classList.toggle('oculto', !a.ativa || !a.ignorados);
+  const t = [];
+  if (a.enviando) t.push(`Uploading "${a.enviando}"` + (a.pendentes > 1 ? `, ${a.pendentes - 1} more waiting` : ''));
+  else if (a.pendentes) t.push(`${a.pendentes} file(s) waiting to upload`);
+  if (a.baixando) t.push(`${a.baixando} still downloading or just arrived`);
+  if (!t.length) t.push(a.ultimo ? `On. Last upload: "${a.ultimo}"` : 'On. Waiting for new files');
+  if (a.ignorados) t.push(`${a.ignorados} skipped (already there before, or cancelled)`);
+  $('autoStatus').textContent = a.ativa ? t.join(' · ') + (a.erro ? ` · ${a.erro}` : '') : 'Off.';
+}
+$('btAutoEscolher').onclick = async () => {
+  const p = await chamar($('btAutoEscolher'), 'autoEscolher');
+  if (typeof p === 'string') { autoOrigem = p; $('autoOrigem').textContent = p; }
+};
+$('btAutoLigar').onclick = async () => {
+  const o = { origem: autoOrigem, destino: $('autoDestino').value, apagar: $('autoApagar').checked };
+  if (o.apagar && !confirm(`Files in "${o.origem}" will be deleted from this PC, one by one, after each is confirmed on Telegram. Continue?`)) return;
+  if (await chamar($('btAutoLigar'), 'autoLigar', o)) toast('Auto-upload is on.');
+};
+$('btAutoDesligar').onclick = async () => { if (await chamar($('btAutoDesligar'), 'autoDesligar')) toast('Auto-upload is off.'); };
+$('btAutoIgnorados').onclick = async () => { if (confirm('Upload every skipped file in the folder too?')) await chamar($('btAutoIgnorados'), 'autoIgnorados'); };
 let lixeiraAssin = '[]';
 function desenharLixeira(lista) {
   const assin = JSON.stringify(lista);

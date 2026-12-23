@@ -152,6 +152,21 @@
       <div class="convs" id="listaPastas"><p class="vazio">No folders yet. Create a folder in the drive or a private channel on Telegram.</p></div>
     </div>
     <div class="cartao">
+      <h2>Auto-upload folder</h2>
+      <p class="dica">Every finished file that lands in this folder of your PC goes to the drive by itself. In your torrent program, use it as the folder for <b>completed</b> downloads and keep unfinished ones in another folder.</p>
+      <p class="dica caminho" id="autoOrigem"></p>
+      <div class="acoes"><button class="sec" id="btAutoEscolher">Choose another folder...</button></div>
+      <label>Save in this folder of the drive<input id="autoDestino" type="text" maxlength="100" placeholder="Downloads" autocomplete="off" spellcheck="false"></label>
+      <label class="chave"><input type="checkbox" id="autoApagar"> Delete each file from this PC once it is confirmed on Telegram (a torrent stops sharing it)</label>
+      <div class="sync-status" id="autoStatus">Off.</div>
+      <div class="acoes">
+        <button class="prim" id="btAutoLigar">Turn on</button>
+        <button class="sec oculto" id="btAutoDesligar">Turn off</button>
+        <button class="sec oculto" id="btAutoIgnorados">Upload skipped files too</button>
+      </div>
+      <p class="erro-inline oculto"></p>
+    </div>
+    <div class="cartao">
       <h2>Recycle bin</h2>
       <p class="dica">Files you delete on the drive stay here for 30 days. Then they are deleted from Telegram for good.</p>
       <div class="convs" id="listaLixeira"><p class="vazio">The recycle bin is empty.</p></div>

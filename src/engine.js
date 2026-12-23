@@ -13,6 +13,7 @@ const { importarConversas, mesclarIndices, migrarCategorias, reconciliarMensagen
 const { Pastas } = require('./pastas');
 const { Miniaturas } = require('./miniaturas');
 const { Lixeira } = require('./lixeira');
+const { PastaAuto } = require('./pasta-auto');
 const cifra = require('./cifra');
 
 function normalizaTelefone(p) {
@@ -63,6 +64,7 @@ class Engine {
     this.index.onChange = () => { this._scheduleBackup(); this._emit(); };
     this.pastas = new Pastas(this);
     this.lixeira = new Lixeira(this);
+    this.auto = new PastaAuto(this);
   }
 
   /** Onde ficam os caches (padrão: pasta de dados; a pessoa pode escolher outro disco em Opções). */
@@ -91,6 +93,7 @@ class Engine {
       cacheSizeGB: this.config.cacheSizeGB || 10,
       modoEnvio: this._modoEnvio(),
       lixeira: this.lixeira.lista(),
+      auto: this.auto.info(),
       pastaCache: this._pastaCache(),
       cachePreviasMB: this._limitePrevias(),
       cifra: this._cifraInfo(),
@@ -466,6 +469,7 @@ class Engine {
     this.status = 'conectado';
     await this._startServer();
     this._iniciarTimers();
+    this.auto.iniciar();
     this._emit();
     if (this.onLoggedIn) this.onLoggedIn();
   }
@@ -879,6 +883,7 @@ class Engine {
 
   async shutdown() {
     this._pararTimers();
+    this.auto.parar();
     this._pararVigia();
     this.miniaturas.parar();
     await this.mounter.unmount().catch(() => {});
