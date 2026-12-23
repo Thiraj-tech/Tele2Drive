@@ -196,6 +196,7 @@ npm install
      FLOSS exception)
 3. Run and build:
    - `rodar.bat` — open in development mode
+   - `npm run shortcut` — desktop shortcut that opens the app without a terminal window
    - `npm test` — test suites (the real drive test needs WinFsp installed)
    - `npm run dist:personal` — installer + portable into `dist\` (app key embedded)
    - `npm run dist:public` — installer + portable into `dist-public\` (no app key; the user enters
