@@ -27,6 +27,7 @@ contextBridge.exposeInMainWorld('api', {
   reativarPasta: call('reativarPasta'),
   esquecerPasta: call('esquecerPasta'),
   restaurarLixeira: call('restaurarLixeira'),
+  apagarDaLixeira: call('apagarDaLixeira'),
   esvaziarLixeira: call('esvaziarLixeira'),
   sair: call('sair'),
   abrirDados: call('abrirDados'),

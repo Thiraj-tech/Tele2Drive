@@ -279,6 +279,7 @@ ipcMain.handle('sincronizar', wrap(() => { engine.sincronizar().catch((e) => sen
 ipcMain.handle('buscarMudancas', wrap(() => engine.buscarMudancas()));
 ipcMain.handle('reativarPasta', wrap((k) => engine.reativarPasta(k)));
 ipcMain.handle('restaurarLixeira', wrap((id) => engine.restaurarLixeira(id)));
+ipcMain.handle('apagarDaLixeira', wrap((id) => engine.apagarDaLixeira(id)));
 ipcMain.handle('esvaziarLixeira', wrap(() => engine.esvaziarLixeira()));
 ipcMain.handle('esquecerPasta', wrap((k) => engine.esquecerPasta(k)));
 ipcMain.handle('sair', wrap(async () => { await engine.logout(); }));

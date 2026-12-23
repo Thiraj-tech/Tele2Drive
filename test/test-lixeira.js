@@ -54,6 +54,20 @@ const res = () => ({ writeHead() {}, end() {} });
   await assert.rejects(e.lixeira.restaurar(e.lixeira.lista()[0].id), /already deleted/);
   console.log('OK: emptied after 30 days; a file gone from Telegram is reported');
 
+  // deleting just one: the others stay, and a message still used by a copy is not deleted
+  for (const [n, id] of [['x', 11], ['y', 12], ['z', 13]]) { vivas.add(id); index.putFile(`/${n}.txt`, { size: 1, parts: [{ msgId: id, size: 1 }] }); }
+  index.putFile('/copy of z.txt', { size: 1, parts: [{ msgId: 13, size: 1 }] });
+  for (const n of ['x', 'y', 'z']) await del(`/${n}.txt`);
+  const idDe = (p) => e.lixeira.lista().find((y) => y.path === p).id;
+  const idX = idDe('/x.txt');
+  await e.lixeira.apagar(idX);
+  await e.lixeira.apagar(idDe('/z.txt'));
+  assert.ok(!vivas.has(11) && vivas.has(12) && vivas.has(13));
+  assert.deepStrictEqual(e.lixeira.lista().map((y) => y.path), ['/y.txt']);
+  await assert.rejects(e.lixeira.apagar(idX), /no longer/);
+  index.meta.lixeira = []; index.remove('/copy of z.txt');
+  console.log('OK: a single file can be deleted from the recycle bin');
+
   const J = (nodes, lixeira) => ({ rev: 1, nodes, meta: { lixeira } });
   const x = (id) => ({ id, path: '/' + id, parts: [], at: 1 });
   const m = mesclarIndices(J([], [x('p'), x('q')]), J([], [x('p'), x('new')]), J([], [x('p'), x('q')])).json.meta.lixeira.map((y) => y.id);

@@ -690,6 +690,7 @@ class Engine {
   }
 
   async restaurarLixeira(id) { return this._serial(() => this.lixeira.restaurar(id)); }
+  async apagarDaLixeira(id) { return this._serial(() => this.lixeira.apagar(id)); }
   async esvaziarLixeira() { return this._serial(() => this.lixeira.esvaziar(false)); }
 
   esquecerPasta(chave) {

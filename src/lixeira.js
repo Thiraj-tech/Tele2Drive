@@ -52,6 +52,15 @@ class Lixeira {
     this.e.index.changed();
   }
 
+  /** Deletes one file for good. */
+  async apagar(id) {
+    const it = this._itens().find((x) => x.id === id);
+    if (!it) throw new Error('That file is no longer in the recycle bin.');
+    this._tirar([it]);
+    await this.e.apagarOrfas(it.parts);
+    this.e.log('Deleted for good from the recycle bin:', it.path);
+  }
+
   /** Deletes for good: everything, or only what is older than 30 days. */
   async esvaziar(soVelhos) {
     const limite = Date.now() - DIAS * 24 * 3600 * 1000;

@@ -364,6 +364,13 @@ function desenharLixeira(lista) {
     b.className = 'sec'; b.textContent = 'Restore';
     b.onclick = async () => { if (await chamar(b, 'restaurarLixeira', f.id)) toast('File back in the drive.'); };
     row.appendChild(b);
+    const d = document.createElement('button');
+    d.className = 'sec'; d.textContent = 'Delete';
+    d.onclick = async () => {
+      if (!confirm(`Delete "${f.path.split('/').pop()}" from Telegram for good? This cannot be undone.`)) return;
+      if (await chamar(d, 'apagarDaLixeira', f.id)) toast('File deleted for good.');
+    };
+    row.appendChild(d);
     el.appendChild(row);
   }
 }
