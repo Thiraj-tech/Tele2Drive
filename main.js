@@ -295,6 +295,7 @@ ipcMain.handle('opcoes', wrap(() => ({
   cacheSizeGB: config.cacheSizeGB || 10,
   miniaturas: config.miniaturas !== false,
   modoEnvio: engine._modoEnvio(),
+  nomeUnidade: config.nomeUnidade || 'Tele2Drive',
   cachePreviasMB: engine._limitePrevias(),
   pastaCache: engine._pastaCache(),
   pastaCachePadrao: !config.pastaCache,
@@ -306,7 +307,7 @@ ipcMain.handle('salvarOpcoes', wrap(async (o) => {
   if ('miniaturas' in o) engine.setMiniaturas(o.miniaturas);
   if ('autoStart' in o) app.setLoginItemSettings({ openAtLogin: !!o.autoStart, ...LOGIN_ITEM });
   saveConfig(config);
-  const remontar = engine.setOpcoesCache({ modoEnvio: o.modoEnvio, cachePreviasMB: o.cachePreviasMB, pastaCache: o.pastaCache });
+  const remontar = engine.setOpcoesCache({ nomeUnidade: o.nomeUnidade, modoEnvio: o.modoEnvio, cachePreviasMB: o.cachePreviasMB, pastaCache: o.pastaCache });
   if (remontar) {
     const ocupado = engine.server && [...engine.server.active.values()].some((a) => a.type === 'enviando');
     if (ocupado) return { remontar: 'depois' };

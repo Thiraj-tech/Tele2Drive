@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const { IndexStore } = require('./index-store');
 const { TelegramStorage } = require('./telegram');
 const { DriveServer } = require('./webdav');
-const { Mounter, winfspInstalled, freeLetters, limparCacheAntigo, nomeCache } = require('./mount');
+const { Mounter, winfspInstalled, freeLetters, limparCacheAntigo, nomeCache, nomeUnidade } = require('./mount');
 const { lerChaveEmbutida } = require('./chave-api');
 const QRCode = require('qrcode');
 const { importarConversas, mesclarIndices, migrarCategorias, reconciliarMensagensPrincipal } = require('./sync');
@@ -736,7 +736,7 @@ class Engine {
       const pref = this.config.letter || 'T';
       if (!livres.includes(pref) && livres.length) { this.config.letter = livres.includes('T') ? 'T' : livres[livres.length - 1]; this.saveConfig(this.config); }
     }
-    const r = await this.mounter.mount({ letter: this.config.letter || 'T', port: this.server.port, token: this.token, label: 'Tele2Drive', cacheSizeGB: this.config.cacheSizeGB, comCache: this._modoEnvio() === 'cache', conta: this.config.channel && this.config.channel.id });
+    const r = await this.mounter.mount({ letter: this.config.letter || 'T', port: this.server.port, token: this.token, label: this.config.nomeUnidade, cacheSizeGB: this.config.cacheSizeGB, comCache: this._modoEnvio() === 'cache', conta: this.config.channel && this.config.channel.id });
     this.status = 'montado';
     if (r.mode === 'rclone' && this.config.miniaturas !== false) this.miniaturas.iniciar();
     this._iniciarFilaRclone();
@@ -795,8 +795,13 @@ class Engine {
    * Opções de cache/envio. Devolve true se a unidade precisa ser remontada para valer.
    * modoEnvio: 'cache' (default: fast copy, uploads in the background) | 'direto' (no cache).
    */
-  setOpcoesCache({ modoEnvio, cachePreviasMB, pastaCache }) {
+  setOpcoesCache({ modoEnvio, cachePreviasMB, pastaCache, nomeUnidade: nome }) {
     let remontar = false;
+    if (nome !== undefined) {
+      const n = nomeUnidade(nome);
+      if (nomeUnidade(this.config.nomeUnidade) !== n) remontar = true;
+      this.config.nomeUnidade = n;
+    }
     if (modoEnvio !== undefined) {
       const m = modoEnvio === 'cache' ? 'cache' : 'direto';
       if (this._modoEnvio() !== m) remontar = true;

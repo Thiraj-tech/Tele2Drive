@@ -79,6 +79,9 @@ async function limparCacheAntigo(cacheDir, manter) {
 /** Name of the drive inside rclone, and of its cache folder: fixed for each account. */
 const nomeCache = (conta) => 'tele2drive' + (conta ? '-' + String(conta).replace(/[^0-9A-Za-z]/g, '') : '');
 
+/** Name shown for the drive in File Explorer: Windows takes up to 32 characters. Empty = default. */
+const nomeUnidade = (s) => String(s || '').replace(/[\x00-\x1f<>:"/\\|?*]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32).trim() || 'Tele2Drive';
+
 class Mounter {
   constructor({ rclonePath, cacheDir, log }) {
     this.rclonePath = rclonePath;
@@ -135,7 +138,7 @@ class Mounter {
       `--low-level-retries=${comCache ? 3 : 10}`,
       '--transfers=2',
       `--cache-dir=${this.cacheDir}`,
-      `--volname=${label || 'Tele2Drive'}`,
+      `--volname=${nomeUnidade(label)}`,
       '-o', 'FileSystemName=Tele2Drive',
       '--log-level=NOTICE',
       '--no-checksum',
@@ -229,4 +232,4 @@ class Mounter {
   }
 }
 
-module.exports = { Mounter, winfspInstalled, freeLetters, driveExists, limparCacheAntigo, nomeCache };
+module.exports = { Mounter, winfspInstalled, freeLetters, driveExists, limparCacheAntigo, nomeCache, nomeUnidade };
