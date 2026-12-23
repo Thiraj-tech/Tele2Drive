@@ -213,6 +213,8 @@ class PastaAuto {
         const p = '/' + pastas.slice(0, i).join('/');
         if (!this.e.index.get(p)) await this._pedir('MKCOL', p);
       }
+      // the server refuses the next copy of a path cancelled moments ago (that is for rclone's own retries)
+      this.e.server.cancelados.delete(dest); this.e.server.incompletos.delete(dest);
       const st = await this._pedir('PUT', dest, f);
       if (st === 499 || st === 403) { // Cancel in the Transfers card: do not insist
         reg.arquivos[f.rel] = { k: f.k, s: 'cancelado' };
