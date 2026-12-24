@@ -8,7 +8,7 @@ const { validarChave } = require('./src/telegram');
 const { spawn } = require('child_process');
 const { winfspInstalled } = require('./src/mount');
 const atualizacao = require('./src/atualizacao');
-const { criarAtalho } = require('./src/atalho');
+const { criarAtalho, argsInicio } = require('./src/atalho');
 
 // The public build ships without an app key, so it keeps its own data folder: it can sit next
 // to the personal build without sharing settings, login or index. This must run BEFORE the
@@ -296,7 +296,7 @@ ipcMain.handle('abrirDados', wrap(() => shell.openPath(dataDir)));
 ipcMain.handle('validarChaveApi', wrap((id, hash) => validarChave(id, hash)));
 ipcMain.handle('salvarChaveApi', wrap((id, hash) => engine.setApiKey(id, hash)));
 ipcMain.handle('limparChaveApi', wrap(() => engine.clearApiKey()));
-const LOGIN_ITEM = { path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath, args: app.isPackaged ? ['--oculto'] : [`"${__dirname}"`, '--oculto'] }; // from source, Electron needs the project folder
+const LOGIN_ITEM = { path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath, args: argsInicio(app.isPackaged, __dirname) };
 ipcMain.handle('opcoes', wrap(() => ({
   autoMount: config.autoMount !== false,
   autoStart: app.getLoginItemSettings(LOGIN_ITEM).openAtLogin,

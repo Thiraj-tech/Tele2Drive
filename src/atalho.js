@@ -19,4 +19,10 @@ function criarAtalho({ app, shell }, raiz) {
   return destino;
 }
 
-module.exports = { alvo, criarAtalho };
+/**
+ * Arguments of the "Start with Windows" entry. From source, Electron needs the project folder.
+ * No quotes here: Electron adds them itself (unlike writeShortcutLink), and doubled quotes break the path.
+ */
+const argsInicio = (empacotado, raiz) => (empacotado ? ['--oculto'] : [raiz, '--oculto']);
+
+module.exports = { alvo, criarAtalho, argsInicio };
